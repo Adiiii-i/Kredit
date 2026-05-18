@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Kredit — Your Campus Marketplace</title>
+  <meta name="description" content="Kredit is a trusted peer-to-peer marketplace exclusively for verified college students in India. Buy and sell textbooks, cycles, electronics and more — campus only."/>
+  <meta name="theme-color" content="#0d0d0d"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>"/>
+  <script src="https://unpkg.com/three@0.157.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/three@0.157.0/examples/js/environments/RoomEnvironment.js"></script>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     NAV
+══════════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a href="index.html" class="nav__logo" aria-label="Kredit home">
+      <span class="nav__logo-gem">◆</span>kredit
+    </a>
+    <ul class="nav__links">
+      <li><a href="#how" class="nav__link">How it works</a></li>
+      <li><a href="#trust" class="nav__link">For students</a></li>
+      <li><a href="feed.html" class="nav__link">Browse listings</a></li>
+    </ul>
+    <div class="nav__actions">
+      <button class="btn btn--ghost" id="btn-login">Log in</button>
+      <a href="feed.html" class="btn btn--lime" id="btn-join">Join your campus</a>
+    </div>
+    <button class="nav__burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile overlay -->
+<div class="nav__mob" id="mob-menu">
+  <a href="#how">How it works</a>
+  <a href="#trust">For students</a>
+  <a href="feed.html">Browse listings</a>
+  <a href="feed.html" class="btn btn--lime">Join your campus</a>
+</div>
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <canvas id="ballpit-canvas"></canvas>
+  <div class="hero__glow"></div>
+  <div class="hero__lay">
+
+    <!-- Copy -->
+    <div class="hero__copy reveal">
+      <h1 class="hero__h1">
+        <span>Your campus.</span>
+        <span>Your <span class="hl">marketplace.</span></span>
+      </h1>
+      <p class="hero__sub">Buy and sell anything with verified students from your college. No strangers. No scams. Just campus trust.</p>
+      <div class="hero__ctas">
+        <a href="feed.html" class="btn btn--lime btn--lg">
+          Browse listings
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a href="feed.html" class="btn btn--ghost btn--lg">List something free</a>
+      </div>
+      <div class="hero__pills">
+        <span class="hero__pill">✓ College email verified</span>
+        <span class="hero__pill">✓ Campus-only</span>
+        <span class="hero__pill">✓ Free to join</span>
+      </div>
+    </div>
+
+    <!-- Phone mockup -->
+    <div class="hero__phone-area reveal">
+      <div class="phone">
+        <div class="phone__notch"></div>
+        <div class="phone__screen">
+          <div class="phone__topbar">
+            <span class="phone__topbar-gem">◆</span>kredit
+          </div>
+          <!-- Card 1 -->
+          <div class="phone__card">
+            <div class="phone__card-title">Engineering Maths Vol. II</div>
+            <div class="phone__card-row">
+              <span class="phone__price">₹350</span>
+              <span class="phone__tag">Books</span>
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div class="phone__card">
+            <div class="phone__card-title">Casio fx-991EX Calculator</div>
+            <div class="phone__card-row">
+              <span class="phone__price">₹500</span>
+              <span class="phone__tag">Electronics</span>
+            </div>
+          </div>
+          <!-- Card 3 -->
+          <div class="phone__card">
+            <div class="phone__card-title">Hero Sprint 26T Cycle</div>
+            <div class="phone__card-row">
+              <span class="phone__price">₹3,200</span>
+              <span class="phone__tag">Cycles</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="phone__glow"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     PROOF BAR
+══════════════════════════════════════ -->
+<section class="proof-bar reveal" id="proof">
+  <div class="wrap proof-bar__in">
+    <div class="proof-bar__item">
+      <div class="proof-bar__num" data-count="12" data-suffix="+">12+</div>
+      <div class="proof-bar__lbl">Campuses live</div>
+    </div>
+    <div class="proof-bar__item">
+      <div class="proof-bar__num" data-count="4800" data-suffix="+">4,800+</div>
+      <div class="proof-bar__lbl">Listings posted</div>
+    </div>
+    <div class="proof-bar__item">
+      <div class="proof-bar__num" data-count="2100" data-suffix="+">2,100+</div>
+      <div class="proof-bar__lbl">Students joined</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     HOW IT WORKS
+══════════════════════════════════════ -->
+<section class="section" id="how">
+  <div class="wrap">
+    <p class="section-label reveal">How it works</p>
+    <h2 class="section__h reveal">Three steps. That's it.</h2>
+    <div class="steps">
+
+      <div class="step-card">
+        <span class="step-card__num">01</span>
+        <div class="step-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+        <h3 class="step-card__title">Verify your college email</h3>
+        <p class="step-card__desc">Sign up with your .edu or .ac.in email. We verify you're a real student — no fakes, no outsiders ever.</p>
+      </div>
+
+      <div class="step-card">
+        <span class="step-card__num">02</span>
+        <div class="step-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+          </svg>
+        </div>
+        <h3 class="step-card__title">Browse your campus feed</h3>
+        <p class="step-card__desc">See what students from your campus are selling — textbooks, cycles, electronics, hostel essentials.</p>
+      </div>
+
+      <div class="step-card">
+        <span class="step-card__num">03</span>
+        <div class="step-card__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        <h3 class="step-card__title">Message and meet safely</h3>
+        <p class="step-card__desc">Chat directly, negotiate, and meet on campus. Peer-to-peer, the way it was meant to be.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     CATEGORIES
+══════════════════════════════════════ -->
+<section class="categories" id="cats">
+  <div class="wrap">
+    <p class="section-label reveal">Everything students need</p>
+    <div class="categories__scroll reveal">
+      <span class="pill">📚 Books &amp; Notes</span>
+      <span class="pill">💻 Electronics</span>
+      <span class="pill">🚲 Cycles</span>
+      <span class="pill">⚽ Sports gear</span>
+      <span class="pill">🔬 Lab equipment</span>
+      <span class="pill">🛏️ Hostel essentials</span>
+      <span class="pill">👕 Clothes</span>
+      <span class="pill">🎸 Instruments</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     TRUST — manifesto rows
+══════════════════════════════════════ -->
+<section class="trust" id="trust">
+  <div class="wrap">
+    <p class="section-label section-label--center reveal">Why Kredit</p>
+    <h2 class="section__h section__h--center reveal">Built for campus trust</h2>
+    <div class="trust__list">
+
+      <div class="trust-row reveal">
+        <div class="trust-row__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div class="trust-row__body">
+          <h3 class="trust-row__title">College-verified only</h3>
+          <p class="trust-row__desc">Every user signs up with a verified college email. No random strangers, no anonymous accounts — only real students from real campuses across India.</p>
+        </div>
+      </div>
+
+      <div class="trust-row reveal">
+        <div class="trust-row__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        </div>
+        <div class="trust-row__body">
+          <h3 class="trust-row__title">CampusScore ratings</h3>
+          <p class="trust-row__desc">Build your reputation with every deal. CampusScore lets others know you're reliable — think Cred score, but for your campus community.</p>
+        </div>
+      </div>
+
+      <div class="trust-row reveal">
+        <div class="trust-row__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+        <div class="trust-row__body">
+          <h3 class="trust-row__title">Hyperlocal — your campus first</h3>
+          <p class="trust-row__desc">Your feed shows listings from your campus first. Meet at the library, canteen, or hostel — no shipping delays, no waiting a week.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════ -->
+<section class="testimonials" id="testimonials">
+  <div class="wrap">
+    <p class="section-label section-label--center reveal">What students are saying</p>
+    <h2 class="section__h section__h--center reveal" style="margin-bottom:40px">Real students. Real deals.</h2>
+    <div class="testimonials__grid">
+
+      <div class="q-card reveal">
+        <div class="q-card__mark">"</div>
+        <p class="q-card__text">Bought my entire 3rd-semester book set for ₹800 from a senior. Would've cost me 4K new. Kredit is literally saving my wallet this semester.</p>
+        <div class="q-card__author">
+          <div class="q-card__avatar">RK</div>
+          <div>
+            <div class="q-card__name">Rohan Kapoor</div>
+            <div class="q-card__campus">BITS Pilani, 3rd year</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card reveal">
+        <div class="q-card__mark">"</div>
+        <p class="q-card__text">Sold my cycle in 2 hours flat. Listed it before lunch, a fresher messaged me by evening. Zero hassle, zero strangers.</p>
+        <div class="q-card__author">
+          <div class="q-card__avatar">AS</div>
+          <div>
+            <div class="q-card__name">Ananya Sharma</div>
+            <div class="q-card__campus">IIT Delhi, 4th year</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card reveal">
+        <div class="q-card__mark">"</div>
+        <p class="q-card__text">I love that I know exactly who I'm buying from. Same campus, sometimes same hostel block. It just feels safe in a way OLX never did.</p>
+        <div class="q-card__author">
+          <div class="q-card__avatar">VP</div>
+          <div>
+            <div class="q-card__name">Vikram Patel</div>
+            <div class="q-card__campus">NIT Trichy, 2nd year</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FINAL CTA
+══════════════════════════════════════ -->
+<section class="final-cta" id="cta">
+  <div class="wrap reveal">
+    <h2 class="final-cta__h">Your campus is already on Kredit.</h2>
+    <p class="final-cta__sub">Join free with your college email.</p>
+    <form class="email-form" id="email-form">
+      <input type="email" id="email-input" placeholder="Enter your college email" required aria-label="College email"/>
+      <button type="submit">Join now</button>
+    </form>
+    <p class="final-cta__note">We'll send you a one-time login code. No password needed.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__in">
+      <div class="footer__logo">kredit</div>
+      <div class="footer__links">
+        <a href="#" class="footer__link">About</a>
+        <a href="#how" class="footer__link">How it works</a>
+        <a href="#" class="footer__link">Privacy</a>
+        <a href="#" class="footer__link">Contact</a>
+      </div>
+      <div class="footer__india">Made for Indian students 🇮🇳</div>
+    </div>
+    <div class="footer__copy">© 2026 Kredit. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+window.addEventListener('load', function() {
+  if (typeof THREE === 'undefined') return;
+
+  const canvas = document.getElementById('ballpit-canvas');
+  if (!canvas) return;
+
+  // --- RENDERER SETUP ---
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    alpha: true,
+    antialias: true,
+    powerPreference: 'high-performance'
+  });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+  // --- SCENE + CAMERA ---
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
+  camera.position.set(0, 0, 20);
+
+  // --- SIZE ---
+  function getSize() {
+    const parent = canvas.parentElement;
+    return { w: parent.offsetWidth, h: parent.offsetHeight };
+  }
+
+  function resize() {
+    const { w, h } = getSize();
+    renderer.setSize(w, h);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // --- ENVIRONMENT MAP for metallic look ---
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  let envTexture;
+  try {
+    envTexture = pmrem.fromScene(new THREE.RoomEnvironment()).texture;
+  } catch(e) {
+    envTexture = null;
+  }
+  pmrem.dispose();
+
+  // --- MATERIAL — metallic dark with lime tint ---
+  const material = new THREE.MeshPhysicalMaterial({
+    metalness: 0.85,
+    roughness: 0.15,
+    clearcoat: 1,
+    clearcoatRoughness: 0.1,
+    color: new THREE.Color('#2a2a2a'),
+    envMap: envTexture,
+  });
+
+  // --- BALL CONFIG ---
+  const COUNT = 120;
+  const MIN_SIZE = 0.25;
+  const MAX_SIZE = 0.75;
+  const CURSOR_BALL_SIZE = 1.1;
+  const GRAVITY = 0.35;
+  const FRICTION = 0.992;
+  const WALL_BOUNCE = 0.25;
+  const MAX_VEL = 0.12;
+  const BOUNDS = { x: 10, y: 8, z: 6 };
+
+  // --- INSTANCED MESH ---
+  const geometry = new THREE.SphereGeometry(1, 20, 20);
+  const mesh = new THREE.InstancedMesh(geometry, material, COUNT);
+  scene.add(mesh);
+
+  // Ball 0 = cursor ball (lime green), rest = dark metallic
+  for (let i = 0; i < COUNT; i++) {
+    const col = new THREE.Color();
+    if (i === 0) col.set('#9bc400');
+    else if (i % 7 === 0) col.set('#8076a3');
+    else col.set('#1e1e1e');
+    mesh.setColorAt(i, col);
+  }
+  mesh.instanceColor.needsUpdate = true;
+
+  // --- LIGHTS ---
+  scene.add(new THREE.AmbientLight(0xffffff, 1.2));
+  const pointLight = new THREE.PointLight(0xffffff, 3, 100, 1);
+  scene.add(pointLight);
+  const rimLight = new THREE.PointLight(0x9bc400, 1.5, 50, 1);
+  rimLight.position.set(-8, 5, 5);
+  scene.add(rimLight);
+
+  // --- PHYSICS DATA ---
+  const pos = new Float32Array(COUNT * 3);
+  const vel = new Float32Array(COUNT * 3);
+  const sizes = new Float32Array(COUNT);
+
+  sizes[0] = CURSOR_BALL_SIZE;
+  pos[0] = 0; pos[1] = 0; pos[2] = 0;
+
+  for (let i = 1; i < COUNT; i++) {
+    sizes[i] = MIN_SIZE + Math.random() * (MAX_SIZE - MIN_SIZE);
+    pos[i*3]   = (Math.random() - 0.5) * BOUNDS.x * 2;
+    pos[i*3+1] = (Math.random() - 0.5) * BOUNDS.y * 2;
+    pos[i*3+2] = (Math.random() - 0.5) * BOUNDS.z * 2;
+  }
+
+  // --- CURSOR TRACKING ---
+  const cursor = new THREE.Vector3(0, 0, 0);
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+  const hit = new THREE.Vector3();
+
+  window.addEventListener('mousemove', function(e) {
+    pointer.set(
+      (e.clientX / window.innerWidth) * 2 - 1,
+      -(e.clientY / window.innerHeight) * 2 + 1
+    );
+    raycaster.setFromCamera(pointer, camera);
+    if (raycaster.ray.intersectPlane(plane, hit)) {
+      cursor.copy(hit);
+    }
+  });
+
+  // --- PHYSICS UPDATE ---
+  const dummy = new THREE.Object3D();
+
+  function updatePhysics(delta) {
+    // Cursor ball (index 0) follows cursor with lerp
+    pos[0] += (cursor.x - pos[0]) * 0.08;
+    pos[1] += (cursor.y - pos[1]) * 0.08;
+    pos[2] += (cursor.z - pos[2]) * 0.08;
+    pointLight.position.set(pos[0], pos[1], pos[2]);
+
+    for (let i = 1; i < COUNT; i++) {
+      const b = i * 3;
+      // Gravity
+      vel[b+1] -= delta * GRAVITY * sizes[i];
+      // Friction
+      vel[b]   *= FRICTION;
+      vel[b+1] *= FRICTION;
+      vel[b+2] *= FRICTION;
+      // Clamp velocity
+      const speed = Math.sqrt(vel[b]**2 + vel[b+1]**2 + vel[b+2]**2);
+      if (speed > MAX_VEL) {
+        const s = MAX_VEL / speed;
+        vel[b] *= s; vel[b+1] *= s; vel[b+2] *= s;
+      }
+      // Move
+      pos[b]   += vel[b];
+      pos[b+1] += vel[b+1];
+      pos[b+2] += vel[b+2];
+
+      // Wall collisions
+      if (Math.abs(pos[b])   + sizes[i] > BOUNDS.x) { pos[b]   = Math.sign(pos[b])   * (BOUNDS.x - sizes[i]); vel[b]   *= -WALL_BOUNCE; }
+      if (pos[b+1] - sizes[i] < -BOUNDS.y)           { pos[b+1] = -BOUNDS.y + sizes[i]; vel[b+1] *= -WALL_BOUNCE; }
+      if (Math.abs(pos[b+2]) + sizes[i] > BOUNDS.z)  { pos[b+2] = Math.sign(pos[b+2]) * (BOUNDS.z - sizes[i]); vel[b+2] *= -WALL_BOUNCE; }
+
+      // Collision with cursor ball
+      const dx = pos[b] - pos[0], dy = pos[b+1] - pos[1], dz = pos[b+2] - pos[2];
+      const dist = Math.sqrt(dx*dx + dy*dy + dz*dz);
+      const minDist = sizes[i] + sizes[0];
+      if (dist < minDist && dist > 0.001) {
+        const overlap = (minDist - dist) * 0.5;
+        const nx = dx/dist, ny = dy/dist, nz = dz/dist;
+        pos[b]   += nx * overlap;
+        pos[b+1] += ny * overlap;
+        pos[b+2] += nz * overlap;
+        vel[b]   += nx * 0.05;
+        vel[b+1] += ny * 0.05;
+        vel[b+2] += nz * 0.05;
+      }
+    }
+  }
+
+  // --- RENDER LOOP ---
+  let last = performance.now();
+
+  function animate() {
+    requestAnimationFrame(animate);
+    const now = performance.now();
+    const delta = Math.min((now - last) / 1000, 0.05);
+    last = now;
+
+    updatePhysics(delta);
+
+    for (let i = 0; i < COUNT; i++) {
+      dummy.position.set(pos[i*3], pos[i*3+1], pos[i*3+2]);
+      dummy.scale.setScalar(sizes[i]);
+      dummy.updateMatrix();
+      mesh.setMatrixAt(i, dummy.matrix);
+    }
+    mesh.instanceMatrix.needsUpdate = true;
+
+    renderer.render(scene, camera);
+  }
+
+  animate();
+});
+</script>
+
+</body>
+</html>

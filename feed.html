@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Kredit — Campus Feed</title>
+  <meta name="description" content="Browse listings on your campus."/>
+  <meta name="theme-color" content="#0d0d0d"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>"/>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     NAV (Same as Landing, with active state)
+══════════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a href="index.html" class="nav__logo" aria-label="Kredit home">
+      <span class="nav__logo-gem">◆</span>kredit
+    </a>
+    <ul class="nav__links">
+      <li><a href="index.html#how" class="nav__link">How it works</a></li>
+      <li><a href="index.html#trust" class="nav__link">For students</a></li>
+      <li><a href="feed.html" class="nav__link active">Browse listings</a></li>
+    </ul>
+    <div class="nav__actions">
+      <button class="btn btn--ghost" id="btn-login">Log in</button>
+      <button class="btn btn--lime btn--glow" id="btn-join">List an item</button>
+    </div>
+    <button class="nav__burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile overlay -->
+<div class="nav__mob" id="mob-menu">
+  <a href="index.html#how">How it works</a>
+  <a href="index.html#trust">For students</a>
+  <a href="feed.html" class="active">Browse listings</a>
+  <a href="#" class="btn btn--lime">List an item</a>
+</div>
+
+<!-- ══════════════════════════════════════
+     SEARCH + FILTER BAR
+══════════════════════════════════════ -->
+<div class="feed-topbar">
+  <div class="wrap feed-topbar__in">
+    <div class="topbar-main-row">
+      <div class="search-box">
+        <input type="text" placeholder="Search textbooks, cycles, calculators…"/>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+      </div>
+      <button class="filter-btn tablet-filter">Filters ▾</button>
+    </div>
+    
+    <!-- Mobile/Tablet categories strip -->
+    <div class="mobile-filters-strip">
+      <span class="pill">All items</span>
+      <span class="pill">Books & Notes</span>
+      <span class="pill">Electronics</span>
+      <span class="pill">Cycles</span>
+      <span class="pill">Sports gear</span>
+      <span class="pill">Hostel essentials</span>
+    </div>
+
+    <!-- Desktop filters top right -->
+    <div class="feed-filters-top">
+      <button class="filter-btn">All campuses ▾</button>
+      <button class="filter-btn">All categories ▾</button>
+      <button class="filter-btn">Sort: Newest ▾</button>
+      <div class="view-toggle">
+        <button class="active" aria-label="Grid view">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+          </svg>
+        </button>
+        <button aria-label="List view">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap feed-layout">
+  
+  <!-- ══════════════════════════════════════
+       SIDEBAR (Desktop)
+  ══════════════════════════════════════ -->
+  <aside class="feed-sidebar">
+    <div class="sidebar-sec">
+      <span class="sidebar-lbl">Your Campus</span>
+      <button class="campus-pill">
+        <span class="dot"></span> BITS Pilani ▾
+      </button>
+    </div>
+
+    <div class="sidebar-sec">
+      <span class="sidebar-lbl">Categories</span>
+      <div class="cat-list">
+        <div class="cat-row active">
+          <div class="cat-row__left">
+            <svg class="cat-row__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <span class="cat-row__name">All items</span>
+          </div>
+          <span class="cat-row__count">248</span>
+        </div>
+        <div class="cat-row">
+          <div class="cat-row__left">
+            <svg class="cat-row__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            <span class="cat-row__name">Books & Notes</span>
+          </div>
+          <span class="cat-row__count">84</span>
+        </div>
+        <div class="cat-row">
+          <div class="cat-row__left">
+            <svg class="cat-row__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/></svg>
+            <span class="cat-row__name">Electronics</span>
+          </div>
+          <span class="cat-row__count">52</span>
+        </div>
+        <div class="cat-row">
+          <div class="cat-row__left">
+            <svg class="cat-row__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            <span class="cat-row__name">Cycles</span>
+          </div>
+          <span class="cat-row__count">21</span>
+        </div>
+        <div class="cat-row">
+          <div class="cat-row__left">
+            <svg class="cat-row__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            <span class="cat-row__name">Sports gear</span>
+          </div>
+          <span class="cat-row__count">19</span>
+        </div>
+        <div class="cat-row">
+          <div class="cat-row__left">
+            <svg class="cat-row__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span class="cat-row__name">Hostel essentials</span>
+          </div>
+          <span class="cat-row__count">46</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-sec">
+      <span class="sidebar-lbl">Price Range</span>
+      <div class="range-inputs">
+        <input type="text" placeholder="Min ₹"/>
+        <input type="text" placeholder="Max ₹"/>
+      </div>
+      <div class="range-slider">
+        <div class="range-slider__fill"></div>
+        <div class="range-slider__thumb"></div>
+      </div>
+    </div>
+
+    <div class="sidebar-sec">
+      <span class="sidebar-lbl">Condition</span>
+      <label class="custom-cb">
+        <input type="checkbox" checked/>
+        <div class="cb-box"></div> Like new
+      </label>
+      <label class="custom-cb">
+        <input type="checkbox"/>
+        <div class="cb-box"></div> Good
+      </label>
+      <label class="custom-cb">
+        <input type="checkbox"/>
+        <div class="cb-box"></div> Used
+      </label>
+      <label class="custom-cb">
+        <input type="checkbox"/>
+        <div class="cb-box"></div> Any
+      </label>
+    </div>
+
+    <div class="sidebar-sec">
+      <span class="sidebar-lbl">Posted</span>
+      <label class="custom-radio">
+        <input type="radio" name="posted"/>
+        <div class="radio-box"></div> Today
+      </label>
+      <label class="custom-radio">
+        <input type="radio" name="posted"/>
+        <div class="radio-box"></div> This week
+      </label>
+      <label class="custom-radio">
+        <input type="radio" name="posted"/>
+        <div class="radio-box"></div> This month
+      </label>
+      <label class="custom-radio">
+        <input type="radio" name="posted" checked/>
+        <div class="radio-box"></div> Any time
+      </label>
+    </div>
+
+    <div style="text-align:center; margin-top:24px;">
+      <a href="#" style="color:var(--muted); font-size:12px; text-decoration:underline;">Clear all filters</a>
+    </div>
+
+  </aside>
+
+  <!-- ══════════════════════════════════════
+       MAIN CONTENT
+  ══════════════════════════════════════ -->
+  <main class="feed-main">
+    
+    <!-- CATEGORY CAROUSEL -->
+    <section class="category-carousel-section reveal">
+      <h2 class="category-carousel-title">Browse by category</h2>
+
+      <div class="category-carousel-wrapper">
+        <!-- Left arrow -->
+        <button class="carousel-arrow carousel-arrow-left" aria-label="Scroll left">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+
+        <!-- Scrollable track -->
+        <div class="category-track" id="categoryTrack">
+
+          <a href="#" class="category-card" data-category="electronics">
+            <div class="category-card-image">
+              <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=600&auto=format&fit=crop" alt="Electronics"/>
+              <span class="category-card-tag">52 listings</span>
+            </div>
+            <div class="category-card-body">
+              <div class="category-card-icon">⚡</div>
+              <h3 class="category-card-title">Electronics</h3>
+              <p class="category-card-desc">Laptops, calculators, earphones & more</p>
+              <div class="category-card-footer">
+                <span class="category-card-label">Browse all</span>
+                <div class="category-card-arrow">→</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="#" class="category-card" data-category="books">
+            <div class="category-card-image">
+              <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600&auto=format&fit=crop" alt="Books"/>
+              <span class="category-card-tag">84 listings</span>
+            </div>
+            <div class="category-card-body">
+              <div class="category-card-icon">📚</div>
+              <h3 class="category-card-title">Books & Notes</h3>
+              <p class="category-card-desc">Textbooks, notes, reference guides</p>
+              <div class="category-card-footer">
+                <span class="category-card-label">Browse all</span>
+                <div class="category-card-arrow">→</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="#" class="category-card" data-category="cycles">
+            <div class="category-card-image">
+              <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&auto=format&fit=crop" alt="Cycles"/>
+              <span class="category-card-tag">21 listings</span>
+            </div>
+            <div class="category-card-body">
+              <div class="category-card-icon">🚲</div>
+              <h3 class="category-card-title">Cycles</h3>
+              <p class="category-card-desc">Campus cycles, gears & accessories</p>
+              <div class="category-card-footer">
+                <span class="category-card-label">Browse all</span>
+                <div class="category-card-arrow">→</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="#" class="category-card" data-category="sports">
+            <div class="category-card-image">
+              <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600&auto=format&fit=crop" alt="Sports gear"/>
+              <span class="category-card-tag">19 listings</span>
+            </div>
+            <div class="category-card-body">
+              <div class="category-card-icon">⚽</div>
+              <h3 class="category-card-title">Sports gear</h3>
+              <p class="category-card-desc">Bats, rackets, gym equipment & more</p>
+              <div class="category-card-footer">
+                <span class="category-card-label">Browse all</span>
+                <div class="category-card-arrow">→</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="#" class="category-card" data-category="hostel">
+            <div class="category-card-image">
+              <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&auto=format&fit=crop" alt="Hostel essentials"/>
+              <span class="category-card-tag">46 listings</span>
+            </div>
+            <div class="category-card-body">
+              <div class="category-card-icon">🛏️</div>
+              <h3 class="category-card-title">Hostel essentials</h3>
+              <p class="category-card-desc">Mattresses, fans, buckets & more</p>
+              <div class="category-card-footer">
+                <span class="category-card-label">Browse all</span>
+                <div class="category-card-arrow">→</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="#" class="category-card" data-category="lab">
+            <div class="category-card-image">
+              <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=600&auto=format&fit=crop" alt="Lab equipment"/>
+              <span class="category-card-tag">17 listings</span>
+            </div>
+            <div class="category-card-body">
+              <div class="category-card-icon">🔬</div>
+              <h3 class="category-card-title">Lab equipment</h3>
+              <p class="category-card-desc">Instruments, kits, components</p>
+              <div class="category-card-footer">
+                <span class="category-card-label">Browse all</span>
+                <div class="category-card-arrow">→</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="#" class="category-card" data-category="clothes">
+            <div class="category-card-image">
+              <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=600&auto=format&fit=crop" alt="Clothes"/>
+              <span class="category-card-tag">33 listings</span>
+            </div>
+            <div class="category-card-body">
+              <div class="category-card-icon">👕</div>
+              <h3 class="category-card-title">Clothes</h3>
+              <p class="category-card-desc">Jackets, formals, jerseys & more</p>
+              <div class="category-card-footer">
+                <span class="category-card-label">Browse all</span>
+                <div class="category-card-arrow">→</div>
+              </div>
+            </div>
+          </a>
+
+          <a href="#" class="category-card" data-category="instruments">
+            <div class="category-card-image">
+              <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=600&auto=format&fit=crop" alt="Instruments"/>
+              <span class="category-card-tag">12 listings</span>
+            </div>
+            <div class="category-card-body">
+              <div class="category-card-icon">🎸</div>
+              <h3 class="category-card-title">Instruments</h3>
+              <p class="category-card-desc">Guitars, keyboards, flutes & more</p>
+              <div class="category-card-footer">
+                <span class="category-card-label">Browse all</span>
+                <div class="category-card-arrow">→</div>
+              </div>
+            </div>
+          </a>
+
+        </div>
+
+        <!-- Right arrow -->
+        <button class="carousel-arrow carousel-arrow-right" aria-label="Scroll right">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- FEATURED ROW -->
+    <div class="feat-bg reveal">
+      <div class="feat-row">
+        <div class="feat-row__header">
+          <span class="feat-row__lbl">FEATURED</span>
+          <span class="feat-row__sponsor">Sponsored</span>
+        </div>
+        <div class="feat-scroll">
+          
+          <!-- Featured Card 1 -->
+          <div class="l-card l-card--featured reveal-child">
+            <div class="l-card__img-wrap">
+              <span class="l-card__tag">ELECTRONICS</span>
+              <span class="l-card__feat">FEATURED</span>
+              <button class="l-card__save" aria-label="Save">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+              </button>
+              <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=600&q=80" alt="Casio Calculator"/>
+            </div>
+            <div class="l-card__body">
+              <h3 class="l-card__title">Casio FX-991ES Plus Scientific Calculator (Original)</h3>
+              <div class="l-card__price">
+                ₹850 <span class="l-card__orig">₹1,200</span>
+              </div>
+              <div class="l-card__meta">
+                <span class="l-card__cond">Like new</span> • 2 hours ago
+              </div>
+              <div class="l-card__seller">
+                <div class="l-card__seller-info">
+                  <div class="l-card__avatar">AM</div>
+                  <div class="l-card__seller-name">
+                    Arjun M.
+                    <span class="l-card__verified">Verified</span>
+                  </div>
+                </div>
+                <button class="l-card__msg-btn">Message</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Featured Card 2 -->
+          <div class="l-card l-card--featured reveal-child">
+            <div class="l-card__img-wrap">
+              <span class="l-card__tag">CYCLES</span>
+              <span class="l-card__feat">FEATURED</span>
+              <button class="l-card__save" aria-label="Save">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+              </button>
+              <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=600&q=80" alt="Hero Sprint Cycle"/>
+            </div>
+            <div class="l-card__body">
+              <h3 class="l-card__title">Hero Sprint Pro 26T 21 Speed Mountain Bike</h3>
+              <div class="l-card__price">
+                ₹3,200 <span class="l-card__orig">₹5,500</span>
+              </div>
+              <div class="l-card__meta">
+                <span class="l-card__cond">Good</span> • 5 hours ago
+              </div>
+              <div class="l-card__seller">
+                <div class="l-card__seller-info">
+                  <div class="l-card__avatar">SR</div>
+                  <div class="l-card__seller-name">
+                    Sneha R.
+                    <span class="l-card__verified">Verified</span>
+                  </div>
+                </div>
+                <button class="l-card__msg-btn">Message</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN GRID HEADER -->
+    <div class="feed-grid-header reveal">
+      <div class="feed-grid-info">
+        Showing 248 listings near <span>BITS Pilani</span>
+      </div>
+      <div class="sort-pill">
+        Newest first <button aria-label="Reset sort">×</button>
+      </div>
+    </div>
+
+    <!-- MAIN GRID -->
+    <div class="feed-grid">
+      
+      <!-- Card 1 -->
+      <div class="l-card reveal">
+        <div class="l-card__img-wrap">
+          <span class="l-card__tag">BOOKS</span>
+          <button class="l-card__save" aria-label="Save">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          </button>
+          <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600&q=80" alt="Engineering Math Book"/>
+        </div>
+        <div class="l-card__body">
+          <h3 class="l-card__title">Engineering Mathematics Vol. II (Complete Set)</h3>
+          <div class="l-card__price">
+            ₹350 <span class="l-card__orig">₹600</span>
+          </div>
+          <div class="l-card__meta">
+            <span class="l-card__cond">Used</span> • 10 mins ago
+          </div>
+          <div class="l-card__seller">
+            <div class="l-card__seller-info">
+              <div class="l-card__avatar">VK</div>
+              <div class="l-card__seller-name">
+                Varun K.
+                <span class="l-card__verified">Verified</span>
+              </div>
+            </div>
+            <button class="l-card__msg-btn">Message</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="l-card reveal">
+        <div class="l-card__img-wrap">
+          <span class="l-card__tag">HOSTEL</span>
+          <button class="l-card__save" aria-label="Save">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          </button>
+          <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600&q=80" alt="Study Lamp"/>
+        </div>
+        <div class="l-card__body">
+          <h3 class="l-card__title">Philips LED Desk Lamp for Study (White)</h3>
+          <div class="l-card__price">
+            ₹400 <span class="l-card__orig">₹999</span>
+          </div>
+          <div class="l-card__meta">
+            <span class="l-card__cond">Like new</span> • 45 mins ago
+          </div>
+          <div class="l-card__seller">
+            <div class="l-card__seller-info">
+              <div class="l-card__avatar">P</div>
+              <div class="l-card__seller-name">
+                Priya
+                <span class="l-card__verified">Verified</span>
+              </div>
+            </div>
+            <button class="l-card__msg-btn">Message</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="l-card reveal">
+        <div class="l-card__img-wrap">
+          <span class="l-card__tag">SPORTS</span>
+          <button class="l-card__save" aria-label="Save">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          </button>
+          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=80" alt="Badminton Racket"/>
+        </div>
+        <div class="l-card__body">
+          <h3 class="l-card__title">Yonex Muscle Power 29 Lite Badminton Racket</h3>
+          <div class="l-card__price">
+            ₹1,100 <span class="l-card__orig">₹2,200</span>
+          </div>
+          <div class="l-card__meta">
+            <span class="l-card__cond">Good</span> • 1 hour ago
+          </div>
+          <div class="l-card__seller">
+            <div class="l-card__seller-info">
+              <div class="l-card__avatar">RT</div>
+              <div class="l-card__seller-name">
+                Rahul T.
+                <span class="l-card__verified">Verified</span>
+              </div>
+            </div>
+            <button class="l-card__msg-btn">Message</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="l-card reveal">
+        <div class="l-card__img-wrap">
+          <span class="l-card__tag">LAB GEAR</span>
+          <button class="l-card__save" aria-label="Save">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          </button>
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&q=80" alt="Lab Coat"/>
+        </div>
+        <div class="l-card__body">
+          <h3 class="l-card__title">Chemistry Lab Coat (Size M) + Safety Goggles</h3>
+          <div class="l-card__price">
+            ₹150
+          </div>
+          <div class="l-card__meta">
+            <span class="l-card__cond">Used</span> • 3 hours ago
+          </div>
+          <div class="l-card__seller">
+            <div class="l-card__seller-info">
+              <div class="l-card__avatar">NS</div>
+              <div class="l-card__seller-name">
+                Neha S.
+                <span class="l-card__verified">Verified</span>
+              </div>
+            </div>
+            <button class="l-card__msg-btn">Message</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- LOAD MORE -->
+    <div class="load-more-wrap reveal">
+      <button class="load-more">
+        Load more listings
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Floating Action Button (Mobile only) -->
+  <a href="#" class="fab-mobile" aria-label="List an item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="24" height="24">
+      <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+    </svg>
+  </a>
+</div>
+
+<!-- Scripts -->
+<script src="script.js"></script>
+<script>
+  // Extra feed-specific interactions
+  document.addEventListener('DOMContentLoaded', () => {
+    // Save button toggle
+    const saveBtns = document.querySelectorAll('.l-card__save');
+    saveBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const svg = btn.querySelector('svg');
+        btn.classList.toggle('active');
+        if (btn.classList.contains('active')) {
+          svg.style.fill = 'currentColor';
+        } else {
+          svg.style.fill = 'none';
+        }
+      });
+    });
+
+    // Stagger feed grid children
+    const feedGrid = document.querySelector('.feed-grid');
+    if (feedGrid) {
+      Array.from(feedGrid.children).forEach((child, i) => {
+        child.style.transitionDelay = `${i * 0.05}s`;
+      });
+    }
+    const featScroll = document.querySelector('.feat-scroll');
+    if (featScroll) {
+      Array.from(featScroll.children).forEach((child, i) => {
+        child.style.transitionDelay = `${i * 0.05}s`;
+      });
+    }
+  });
+</script>
+</body>
+</html>
